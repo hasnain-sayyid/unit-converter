@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unit Converter | KM & Miles</title>
+    <style>
+        /* CSS STYLING */
+        /* Using a clean, modern font and a light color palette for a premium feel */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .converter-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .input-group {
+            margin-bottom: 1rem;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus, select:focus {
+            border-color: #3498db;
+        }
+
+        button {
+            width: 100%;
+            padding: 1rem;
+            background-color: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            margin-top: 1rem;
+        }
+
+        button:hover {
+            background-color: #2980b9;
+        }
+
+        button:active {
+            transform: scale(0.98);
+        }
+
+        #result-display {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 6px;
+            min-height: 1.5rem;
+            font-weight: 600;
+        }
+
+        .success {
+            background-color: #e8f8f5;
+            color: #27ae60;
+            border: 1px solid #d1f2eb;
+        }
+
+        .error {
+            background-color: #fdedec;
+            color: #e74c3c;
+            border: 1px solid #fadbd8;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="converter-card">
+        <h1>Unit Converter</h1>
+
+        <div class="input-group">
+            <label for="inputValue">Enter Value:</label>
+            <input type="number" id="inputValue" placeholder="e.g. 10" step="any">
+        </div>
+
+        <div class="input-group">
+            <label for="conversionType">Conversion Direction:</label>
+            <select id="conversionType">
+                <option value="kmToMi">Kilometers to Miles</option>
+                <option value="miToKm">Miles to Kilometers</option>
+            </select>
+        </div>
+
+        <button id="convertBtn">Convert Now</button>
+
+        <div id="result-display"></div>
+    </div>
+
+    <script>
+        /* JAVASCRIPT LOGIC */
+        
+        // 1. Get references to the HTML elements
+        const inputField = document.getElementById('inputValue');
+        const conversionType = document.getElementById('conversionType');
+        const convertBtn = document.getElementById('convertBtn');
+        const resultDisplay = document.getElementById('result-display');
+
+        // 2. Define the conversion logic function
+        function handleConversion() {
+            const value = parseFloat(inputField.value);
+            const type = conversionType.value;
+
+            // Clear previous results and styles
+            resultDisplay.textContent = '';
+            resultDisplay.className = '';
+
+            // 3. Validation: Check if the input is a valid number
+            if (isNaN(value)) {
+                resultDisplay.textContent = "Please enter a valid number!";
+                resultDisplay.classList.add('error');
+                return;
+            }
+
+            let result;
+            let unitFrom, unitTo;
+
+            // 4. Perform calculation based on chosen direction
+            if (type === 'kmToMi') {
+                // Formula: km to mi: value * 0.621371
+                result = value * 0.621371;
+                unitFrom = 'km';
+                unitTo = 'miles';
+            } else {
+                // Formula: mi to km: value * 1.60934
+                result = value * 1.60934;
+                unitFrom = 'miles';
+                unitTo = 'km';
+            }
+
+            // 5. Display the result rounded to 4 decimal places for clarity
+            resultDisplay.textContent = `${value} ${unitFrom} = ${result.toFixed(4)} ${unitTo}`;
+            resultDisplay.classList.add('success');
+        }
+
+        // 6. Listen for the button click
+        convertBtn.addEventListener('click', handleConversion);
+
+        // Optional: Also allow pressing "Enter" in the input field to convert
+        inputField.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                handleConversion();
+            }
+        });
+    </script>
+</body>
+</html>
